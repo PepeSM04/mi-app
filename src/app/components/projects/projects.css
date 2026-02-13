@@ -1,27 +1,195 @@
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+.projects-section {
+    position: relative;
+    padding-bottom: var(--space-xl);
 }
 
-.project-card {
-    padding: 1.5rem;
-    border-radius: 0.75rem;
-    background: #0f172a;
-    border: 1px solid #1f2937;
+.section-header {
+    margin-bottom: var(--space-lg);
+    border-left: 2px solid var(--accent-primary);
+    padding-left: 1.5rem;
 }
 
-.project-card h3 {
+.section-title {
+    font-size: 2.5rem;
+    color: var(--text-primary);
     margin-bottom: 0.5rem;
 }
 
-.project-card a {
-    color: #38bdf8;
-    text-decoration: none;
-    font-size: 0.9rem;
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
 }
 
-.project-card a:hover {
-    text-decoration: underline;
+/* Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--space-md);
+}
+
+/* Showcase Card */
+.project-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--text-tertiary);
+    /* Lighter border on hover */
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle Glow on Hover - Pseudo element */
+.project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.project-card:hover::after {
+    background: var(--accent-gradient);
+    opacity: 1;
+}
+
+/* Image Area */
+.card-image {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+.project-visual-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.2);
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-visual-placeholder {
+    transform: scale(1.05);
+}
+
+.overlay-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 60%, var(--bg-surface));
+    z-index: 2;
+}
+
+/* Content */
+.card-content {
+    padding: 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.project-type {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+.tech-stack {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tech-stack span {
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.card-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    flex: 1;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: auto;
+}
+
+.link-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: gap 0.2s;
+}
+
+.link-arrow i {
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+
+.link-arrow:hover {
+    color: var(--accent-primary);
+    gap: 4px;
+    /* Move arrow slightly */
+}
+
+.link-github {
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+.link-github:hover {
+    color: var(--text-primary);
 }

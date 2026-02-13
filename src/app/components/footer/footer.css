@@ -1,6 +1,14 @@
-footer {
-    text-align: center;
-    padding: 15px;
-    font-size: 14px;
-    color: #555;
+.footer {
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-main);
+}
+
+.footer-text {
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+}
+
+.footer-text strong {
+    color: var(--text-primary);
 }
