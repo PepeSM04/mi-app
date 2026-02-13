@@ -1,0 +1,9 @@
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+.contact-list li {
+    margin-bottom: 0.5rem;
+}

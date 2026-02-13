@@ -1,0 +1,31 @@
+.home {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 3rem 2rem;
+    background: #020617;
+    color: #e5e7eb;
+}
+
+.content h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.content h2 {
+    font-size: 1.8rem;
+    color: #38bdf8;
+    margin-bottom: 1rem;
+}
+
+button {
+    padding: 0.7rem 1.5rem;
+    background: #38bdf8;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
